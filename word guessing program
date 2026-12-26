@@ -1,0 +1,63 @@
+#include <iostream>
+#include <ctime>
+#include <algorithm>
+#include <cctype>
+#include <fstream>
+#include <vector>
+#include <numeric>
+#include <sstream>
+#include <cstdlib>
+//code for intial text and random process
+int main () {
+    srand(time(0));
+    std::cout << "Please guess our word of the randomizer!" << std::endl;
+    std::cout << "Input:";
+    std::string guess;
+std::cin >> guess;
+std::cout << "Guess:" << guess << std::endl;
+std::string a[26] = {"a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z"};
+
+
+
+int length = ((rand() % 8) + 3);
+//code for making random word
+std::string word = "";
+
+for (int i = 0; i < length; i++){
+    int letter = rand() % 26;
+    word += a[letter];
+   
+}
+std::cout << "Actual Word:" << word << std::endl;
+
+//code for determining score for size
+double sizereal = word.size();
+double sizeguess = guess.size();
+double correct = 0;
+
+if (sizereal > sizeguess){
+    correct = sizeguess/sizereal;
+    
+
+}
+else{
+    correct = sizereal/sizeguess;
+    
+
+}
+
+//code for checking character
+double check = 0;
+double total = std::max(guess.size(), word.size());
+for (int i = 0; i < std::min(guess.size(), word.size()); i++)
+{
+    if (guess[i] == word[i]){
+        
+        check++;
+    }
+    
+}
+//final formula for score
+double finalcorrect = ((((correct)+(check/total))/2) * 100);
+std::cout << "Final score: " << finalcorrect << "/100" << std::endl;
+}
